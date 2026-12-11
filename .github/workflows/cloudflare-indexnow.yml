@@ -1,0 +1,56 @@
+name: Notify IndexNow after Cloudflare Pages deploys
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '**/*.html'
+      - 'sitemap.xml'
+      - '.github/workflows/cloudflare-indexnow.yml'
+      - 'tools/indexnow-submit.js'
+  workflow_dispatch:
+
+permissions:
+  checks: read
+  contents: read
+
+jobs:
+  notify:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Wait for Cloudflare Pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for attempt in {1..36}; do
+            if ! conclusion=$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/check-runs" \
+              --jq '.check_runs | map(select(.name == "Cloudflare Pages" and .app.slug == "cloudflare-workers-and-pages" and (.details_url | contains("/pages/view/solfege-pro/")))) | max_by(.id) | .conclusion // ""'); then
+              sleep 10
+              continue
+            fi
+            case "$conclusion" in
+              success) exit 0 ;;
+              ""|cancelled) sleep 10 ;;
+              *)
+                echo "::error::Cloudflare Pages reported $conclusion for $GITHUB_SHA"
+                exit 1
+                ;;
+            esac
+          done
+          echo "::error::Cloudflare Pages did not confirm deployment of $GITHUB_SHA"
+          exit 1
+      - name: Submit URLs to IndexNow
+        env:
+          PREVIOUS_COMMIT: ${{ github.event.before }}
+        run: |
+          if [[ "$GITHUB_EVENT_NAME" == push && "$PREVIOUS_COMMIT" != 0000000000000000000000000000000000000000 ]]; then
+            node tools/indexnow-submit.js --since "$PREVIOUS_COMMIT"
+          else
+            node tools/indexnow-submit.js
+          fi
