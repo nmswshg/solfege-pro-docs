@@ -182,7 +182,10 @@
             if (link.dataset.gaBound === '1') return;
             link.dataset.gaBound = '1';
             link.addEventListener('click', function() {
+                var sample = document.querySelector('[data-sample]');
                 track('app_store_click', {
+                    sample_type: sample ? sample.dataset.sample : undefined,
+                    sample_stage: sample ? sample.dataset.stage || 'ready' : undefined,
                     cta_position: detectCtaPosition(link),
                     source_page: location.pathname,
                     app_store_campaign: getAppStoreCampaign(link),

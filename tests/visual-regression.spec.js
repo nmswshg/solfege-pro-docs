@@ -109,6 +109,8 @@ for (const lang of LANGS) {
 
                 const slug = path === '/' ? 'home' : path.replace(/^\/|\/$/g, '').replace(/\//g, '-');
                 await expect(page).toHaveScreenshot(`${lang.name}__${slug}__${vp.name}.png`, {
+                    // Long guides can take over 5s to capture under two-worker load.
+                    timeout: 15000,
                     fullPage: true,
                     animations: 'disabled',
                     // Absolute pixel budget, NOT a ratio. These are full-page

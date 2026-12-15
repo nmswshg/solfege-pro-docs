@@ -23,12 +23,12 @@
    ============================================= */
 (function() {
     var SCRIPTS = [
-        'analytics.js?v=6',
+        'analytics.js?v=7',
         'lang-toggle.js?v=7',
         'drawer.js?v=1',
         'animations.js?v=5',
         'reading-cta-modal.js?v=5',
-        'android-beta-campaign.js?v=4'
+        'android-beta-campaign.js?v=5'
     ];
 
     // Resolve each shared script RELATIVE TO bootstrap.js itself, not to

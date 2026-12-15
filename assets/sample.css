@@ -8,7 +8,7 @@
   color: #f9f7f2;
   border-bottom: 1px solid #353539;
 }
-.try [hidden] { display: none }
+.try [hidden] { display: none !important }
 .try-lines {
   position: absolute; inset: 0; width: 100%; height: 100%;
   stroke: #deb66a; stroke-width: 1; fill: none; opacity: .11; z-index: -1;
@@ -35,7 +35,7 @@
   border-radius: 26px; padding: clamp(22px,3vw,36px);
 }
 .try-cap { justify-content: space-between; color: #d9d6cf; font-size: 13px; font-weight: 600; letter-spacing: .06em }
-.try-count { color: var(--amber); font: 600 13px ui-monospace,monospace; letter-spacing: .09em }
+.try-count { white-space: nowrap; color: var(--amber); font: 600 13px ui-monospace,monospace; letter-spacing: .09em }
 .try-panel h2 { font-size: clamp(19px,2vw,24px); line-height: 1.4; margin: 15px 0 0; letter-spacing: -.015em }
 .try button { cursor: pointer; font: inherit; color: inherit; border: 0; background: none; touch-action: manipulation }
 .try :is(a,button):focus-visible { outline: 3px solid #a5dbff; outline-offset: 4px }
@@ -120,3 +120,47 @@
 }
 .try-store .android-beta-fab__dot { background: #ffda86; box-shadow: none }
 .try-store .android-beta-fab:hover { transform: none }
+
+.try-panel, #free-allowance, #web-practice { scroll-margin-top: calc(var(--nav-height) + 16px) }
+.try-modes {
+  display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr) minmax(0,1.3fr);
+  padding: 4px; border-radius: 16px; background: #17171b; margin-bottom: 22px;
+}
+.try .try-modes button {
+  min-height: 44px; border-radius: 12px; font-size: 14px; font-weight: 650; color: #dcdbe0;
+}
+.try .try-modes [aria-pressed=true] { background: var(--amber); color: #261b0b }
+.try .try-modes button:disabled { cursor: wait }
+.try-score { display: flex; align-items: center; gap: 6px }
+.try-score .try-staff { min-width: 0; flex: 1 }
+.try .try-pluck {
+  min-height: 44px; padding: 8px 12px; font-size: 14px; border: 1px solid #867555;
+  color: var(--amber); background: #39342c; border-radius: 24px;
+}
+.try .try-pluck[aria-busy=true] { color: #a6ebcb; cursor: wait }
+.try-hub .try-foot { flex-wrap: wrap; gap: 4px 12px }
+.try-hub .try-foot p { flex: 1 1 132px }
+.try-hub .try-more { margin-left: auto }
+.try-hub .try-store .android-beta-fab { justify-self: start }
+.try-summary {
+  scroll-margin-bottom: 14px;
+  margin-top: 14px; padding: 16px 18px; border-radius: 15px; font-size: 14px;
+  background: #19332f; color: #e0f9f3; border: 1px solid #35554c;
+}
+.try-summary strong { color: #9aebcd; font-size: 14px }
+.try-summary p { margin: 6px 0; line-height: 1.75 }
+.try-summary a { display: inline-flex; align-items: center; min-height: 44px; color: var(--amber) }
+@media (max-width: 860px) {
+  .try-hub .try-layout { gap: 18px; padding-block: calc(var(--nav-height) + 26px) 24px }
+  .try-hub .try-panel { padding: 14px 16px 10px }
+  .try-modes { margin: 0 -4px 14px }
+  .try .try-modes button, .try .try-pluck { font-size: 13px }
+  .try-hub .try-store .android-beta-fab { justify-self: end }
+  .try-panel:has(.try-summary:not([hidden])) { padding-bottom: 16px }
+}
+@media (max-height: 740px) and (max-width: 860px) {
+  .try-hub .try-layout { gap: 12px; padding-top: calc(var(--nav-height) + 14px) }
+  .try-hub h1 { margin: 6px 0; font-size: 27px }
+  .try-hub .try-modes { margin-bottom: 10px }
+  .try-hub .try-play, .try-hub .try-staff { height: 76px }
+}

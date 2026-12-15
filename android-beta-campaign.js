@@ -22,7 +22,7 @@
 
     var COPY = {
         ja: {
-            badge: '2026年秋頃リリース予定',
+            badge: 'Android版の先行体験',
             title: 'Android版を無料で先行体験',
             text: '正式リリース前のAndroid版を14日間、いつもの音楽練習で無料体験できます。不具合や使いにくい点を見つけたら、気軽に教えてください。',
             apply: '無料で先行体験する',
@@ -31,7 +31,7 @@
             close: '先行体験の案内を閉じる'
         },
         en: {
-            badge: 'Launching late 2026',
+            badge: 'Android preview',
             title: 'Try the Android version early—free',
             text: 'Enjoy Solfege PRO for Android free for 14 days before its official release. If you notice a bug or anything awkward, just let us know.',
             apply: 'Try it free',
@@ -40,7 +40,7 @@
             close: 'Close preview invitation'
         },
         fr: {
-            badge: 'Sortie prévue fin 2026',
+            badge: 'Avant-première Android',
             title: 'Essayez la version Android gratuitement en avant-première',
             text: 'Profitez gratuitement de Solfege PRO sur Android pendant 14 jours avant sa sortie officielle. Si vous remarquez un bug ou un point gênant, dites-le-nous simplement.',
             apply: 'Essayer gratuitement',
@@ -49,7 +49,7 @@
             close: 'Fermer l’invitation à l’avant-première'
         },
         de: {
-            badge: 'Veröffentlichung Ende 2026',
+            badge: 'Android-Vorabversion',
             title: 'Android-Version vorab kostenlos testen',
             text: 'Teste Solfege PRO für Android 14 Tage lang kostenlos vor der offiziellen Veröffentlichung. Falls dir ein Fehler oder etwas Unpraktisches auffällt, sag uns einfach Bescheid.',
             apply: 'Kostenlos testen',
@@ -58,7 +58,7 @@
             close: 'Einladung zur Vorabversion schließen'
         },
         es: {
-            badge: 'Lanzamiento previsto para finales de 2026',
+            badge: 'Vista previa de Android',
             title: 'Prueba gratis la versión Android antes que nadie',
             text: 'Disfruta gratis de Solfege PRO para Android durante 14 días antes de su lanzamiento oficial. Si encuentras un error o algo incómodo, solo tienes que avisarnos.',
             apply: 'Probar gratis',
@@ -67,7 +67,7 @@
             close: 'Cerrar la invitación a la prueba'
         },
         it: {
-            badge: 'Uscita prevista a fine 2026',
+            badge: 'Anteprima Android',
             title: 'Prova gratis in anteprima la versione Android',
             text: 'Usa gratuitamente Solfege PRO per Android per 14 giorni prima dell’uscita ufficiale. Se noti un bug o qualcosa di scomodo, faccelo sapere senza problemi.',
             apply: 'Prova gratis',
@@ -76,7 +76,7 @@
             close: 'Chiudi l’invito all’anteprima'
         },
         ko: {
-            badge: '2026년 하반기 출시 예정',
+            badge: 'Android 사전 체험',
             title: 'Android 버전을 무료로 먼저 체험해 보세요',
             text: '정식 출시 전에 Solfege PRO Android 버전을 14일간 무료로 이용할 수 있습니다. 오류나 불편한 점을 발견하면 부담 없이 알려 주세요.',
             apply: '무료로 체험하기',
@@ -85,7 +85,7 @@
             close: '사전 체험 안내 닫기'
         },
         'pt-BR': {
-            badge: 'Lançamento previsto para o fim de 2026',
+            badge: 'Prévia Android',
             title: 'Experimente grátis a versão Android antes do lançamento',
             text: 'Use o Solfege PRO para Android gratuitamente por 14 dias antes do lançamento oficial. Se encontrar um erro ou algo desconfortável, é só nos avisar.',
             apply: 'Experimentar grátis',

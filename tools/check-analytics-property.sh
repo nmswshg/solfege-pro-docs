@@ -6,7 +6,7 @@ cd "$(dirname "$0")/.."
 
 WEB_GA_ID='G-R009HVF9CD'
 APP_GA_ID='G-0364FGYZ1J'
-ANALYTICS_ASSET_VERSION='6'
+ANALYTICS_ASSET_VERSION='7'
 BOOTSTRAP_ASSET_VERSION='15'
 
 if ! grep -Fq "var GA_ID = '${WEB_GA_ID}';" analytics.js; then
