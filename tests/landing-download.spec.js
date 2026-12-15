@@ -3,7 +3,7 @@ const { test, expect } = require('@playwright/test');
 for (const locale of ['', 'en/', 'fr/', 'de/', 'es/', 'it/', 'ko/', 'pt-br/']) {
     test(`landing additional viewport boundaries ${locale || 'ja'}`, async ({ page }) => {
         await page.emulateMedia({ reducedMotion: 'reduce' });
-        await page.route('**/api/badges/**', route => route.abort());
+        await page.route(/\/api\/badges\/|\/assets\/app-store-ja\.svg$/, route => route.abort());
         await page.goto('/' + locale);
         await page.evaluate(() => document.fonts.ready);
         for (const width of [320, 780, 1920]) {
@@ -17,7 +17,7 @@ for (const width of [375, 1440]) {
     test(`landing download remains usable without badge artwork @${width}`, async ({ page }) => {
         await page.setViewportSize({ width, height: 900 });
         await page.emulateMedia({ reducedMotion: 'reduce' });
-        await page.route('**/api/badges/**', route => route.abort());
+        await page.route(/\/api\/badges\/|\/assets\/app-store-ja\.svg$/, route => route.abort());
         await page.goto('/');
         const heroLink = page.locator('.lp-hero__actions a.app-store-link');
         await expect(heroLink.locator('.lp-badge-fallback')).toBeVisible();

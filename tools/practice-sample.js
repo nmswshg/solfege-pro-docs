@@ -3,10 +3,6 @@
 // Japanese discovery pilot. The localized title and lead come from the page.
 function practiceSample(html, file, lang) {
     if (lang !== 'ja') return html;
-    if (file === 'index.html') {
-        return html.replace(/<a href="#how" class="lp-button lp-button--ghost">.*?<\/a>/,
-            '<a href="/free-vs-pro/" class="lp-button lp-button--ghost">無料で3問試す<span aria-hidden="true">→</span></a>');
-    }
     if (file === 'android-beta.html') {
         return html.replace(/(<div class="android-beta-hero__actions">[\s\S]*?<\/div>)/,
             '$1\n                <p><a class="browser-practice-link" href="/free-vs-pro/">ブラウザで無料練習する →</a></p>');

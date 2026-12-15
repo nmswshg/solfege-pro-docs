@@ -117,7 +117,7 @@
         params = params || {};
         params.send_to = GA_ID;
         if (document.body && document.body.classList.contains('lp-page') && params.landing_version == null) {
-            params.landing_version = 'dark-2026-10';
+            params.landing_version = document.body.dataset.landingVersion || 'dark-2026-10';
         }
         if (params.site_language == null) params.site_language = getLang();
         if (params.page_path == null) params.page_path = location.pathname;
