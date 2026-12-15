@@ -1,0 +1,104 @@
+/* The practice task and the app offer share the first screen. */
+.try {
+  --amber: #ffda86;
+  position: relative;
+  isolation: isolate;
+  background: radial-gradient(ellipse at 81% 50%,#282731 0%,transparent 50%),
+    radial-gradient(ellipse at 9% 0%, #29241b 0%, transparent 44%), #111114;
+  color: #f9f7f2;
+  border-bottom: 1px solid #353539;
+}
+.try [hidden] { display: none }
+.try-lines {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  stroke: #deb66a; stroke-width: 1; fill: none; opacity: .11; z-index: -1;
+  pointer-events: none;
+}
+.try-layout {
+  width: min(100% - 48px,1052px); margin: 0 auto;
+  display: grid; grid-template-columns: minmax(0,1.1fr) minmax(0,1fr);
+  grid-template-areas: "copy demo" "offer demo";
+  align-items: center; gap: 30px clamp(32px,5vw,72px);
+  padding: calc(var(--nav-height) + clamp(56px,7vw,108px)) 0 clamp(56px,7vw,108px);
+}
+.try-copy { grid-area: copy; align-self: end }
+.try-tag,.try-cap,.try-foot { display: flex; align-items: center; gap: 12px }
+.try-tag { color: var(--amber); font-size: 13px; font-weight: 650; letter-spacing: .05em }
+.try-tag span { width: 9px; height: 9px; border-radius: 50%; background: currentColor; box-shadow: 0 0 0 5px #ffd36912 }
+.try-tag i { width: 28px; height: 1px; background: #9b8052 }
+.try h1 { font-size: clamp(31px,4.05vw,55px); font-weight: 780; line-height: 1.32; letter-spacing: -.04em; margin: 22px 0 16px; font-feature-settings: "palt"; }
+.try h1::first-line { color: var(--amber) }
+.try-lead { color: #ceccd0; font-size: 16px; line-height: 1.95; max-width: 29em; text-wrap: pretty }
+.try-panel {
+  grid-area: demo; background: linear-gradient(150deg,#2e2d33,#1c1c20 70%);
+  border: 1px solid #4a484d; box-shadow: 0 24px 64px #0004,inset 0 1px #ffffff09;
+  border-radius: 26px; padding: clamp(22px,3vw,36px);
+}
+.try-cap { justify-content: space-between; color: #d9d6cf; font-size: 13px; font-weight: 600; letter-spacing: .06em }
+.try-count { color: var(--amber); font: 600 13px ui-monospace,monospace; letter-spacing: .09em }
+.try-panel h2 { font-size: clamp(19px,2vw,24px); line-height: 1.4; margin: 15px 0 0; letter-spacing: -.015em }
+.try button { cursor: pointer; font: inherit; color: inherit; border: 0; background: none; touch-action: manipulation }
+.try :is(a,button):focus-visible { outline: 3px solid #a5dbff; outline-offset: 4px }
+.try .try-play,.try-staff { width: 100%; height: clamp(108px,10vw,132px); margin: 8px 0; display: block; color: #ddd9ca }
+.try .try-play {
+  color: var(--amber); display: grid; align-items: center; grid-template-columns: auto minmax(0,1fr);
+  gap: 18px; padding: 0;
+}
+.try-play svg:first-child { width: clamp(46px,5vw,62px); height: auto }
+.try-wave { width: 100%; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; opacity: .78 }
+.try-play:hover,.try-play:focus-visible { color: #ffebb3 }
+.try-play[aria-busy=true] .try-wave { stroke: #a6ebcb; opacity: 1 }
+.try-play[aria-busy=true] { cursor: wait }
+.try-answers { display: grid; grid-template-columns: repeat(var(--answers,2),minmax(0,1fr)); gap: 10px }
+.try .try-answer {
+  border-radius: 13px; border: 1px solid #54535b; background: #333339;
+  font-size: 17px; font-weight: 650; padding: 13px 0; line-height: 1.42;
+}
+.try-answer small { font-size: 12px; color: #d6d4d9; font-weight: 450; display: block; margin-top: 3px }
+.try .try-answer:disabled { color: #babac2; cursor: default; opacity: 1 }
+.try .try-answer:enabled:hover { border-color: var(--amber) }
+.try .try-answer.is-right { border-color: #87ddb4; color: #a7eed1; background: #19352f }
+.try .try-answer.is-wrong { border-color: #ffab99; color: #ffd2c4; background: #422d29 }
+.try-foot { color: #c2c1c8; font-size: 13px; line-height: 1.65; margin-top: 13px; min-height: 44px; justify-content: space-between }
+.try .try-more { color: var(--amber); font-weight: 650; min-height: 44px; white-space: nowrap }
+.try-store {
+  grid-area: offer; align-self: start; display: grid; align-items: center; gap: 18px;
+  grid-template-columns: minmax(0,1fr) auto; border-top: 1px solid #ffffff26; padding-top: 22px;
+}
+.try-store strong { font-size: 16px; font-weight: 700 }
+.try-store p { margin-top: 5px; color: #c9c7cc; font-size: 13px; line-height: 1.65 }
+.try-store a:not(.try-link) { color: var(--amber); text-decoration: underline; text-underline-offset: 3px; white-space: nowrap }
+.try-store .try-link { justify-self: start }
+.try-store a.try-link.is-fallback { color: var(--amber); line-height: 1.5 !important; text-decoration: underline }
+.try + main.article-body { padding-top: 20px }
+.try + main .feat-card__benefit { color: #e7e6ea; line-height: 1.8 }
+.try + main .feat-card__meta { font-size: 14px; line-height: 1.8; color: #c6c6ce }
+.try + main .features-jump__link { padding: 12px 14px; line-height: 1.5; font-size: 14px }
+@media (max-width: 860px) {
+  .try-layout { grid-template-columns: minmax(0,1fr); grid-template-areas: "copy" "demo" "offer"; width: min(100% - 40px,540px); padding: calc(var(--nav-height) + 36px) 0 30px; gap: 22px }
+  .try h1 { margin: 13px 0 10px; font-size: clamp(28px,8.4vw,40px) }
+  .try-lead { line-height: 1.8; font-size: 15px }
+  .try-panel { padding: 20px 20px 10px; border-radius: 20px }
+  .try-panel h2 { margin-top: 9px }
+  .try .try-play,.try-staff { height: 94px; margin: 2px 0 6px }
+  .try-foot { margin-top: 6px }
+  .try .try-answer { padding: 10px 0; font-size: 16px }
+  .try-store { padding: 0; border-top: 0; gap: 12px }
+  .try-store strong { font-size: 15px }
+  .try-store p { font-size: 12px }
+}
+@media (max-width: 370px) {
+  .try-layout { width: calc(100% - 32px) }
+  .try-store { grid-template-columns: minmax(0,1fr) }
+}
+@media (min-width: 861px) {
+  .try-lines { mask-image: linear-gradient(to right,#000,transparent 13%,transparent 41%,#000 70%) }
+}
+@media (max-height: 740px) and (max-width: 860px) {
+  .try-layout { gap: 14px; padding: calc(var(--nav-height) + 20px) 0 20px }
+  .try h1 { font-size: 28px; margin: 8px 0 }
+  .try-lead { font-size: 14px; line-height: 1.65 }
+  .try-panel { padding: 14px 16px 6px }
+  .try-panel h2 { margin-top: 4px }
+  .try .try-play,.try-staff { height: 82px }
+}

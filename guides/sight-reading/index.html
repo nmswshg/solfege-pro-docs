@@ -1,6 +1,10 @@
 <!DOCTYPE html>
 <html lang="ja"
-      data-title-ja="譜読みの基礎 — 音名認識から先読みまで | ソルフェージュPRO"
+      data-title-ja="譜読みとは？ 音符クイズで学ぶ五線譜の読み方と練習法 | ソルフェージュPRO"
+      data-title-es="Fundamentos de la lectura a primera vista | Solfege PRO"
+      data-title-it="Fondamenti della lettura a prima vista — dalle note all’anticipo | Solfege PRO"
+      data-title-pt-BR="Fundamentos da leitura à primeira vista – Notas para antecipar | Solfege PRO"
+      data-title-ko="초견의 기초: 음표 읽기부터 예측 읽기까지 | Solfege PRO"
       data-title-en="What Is Sight Reading? — Foundations and Practice for Reading Music Notation | Solfege PRO"
       data-title-fr="Qu'est-ce que la lecture à vue ? — Bases et entraînement pour lire la portée rapidement | Solfege PRO"
       data-title-de="Was ist Vom-Blatt-Lesen? — Grundlagen und Übungen zum schnellen Notenlesen | Solfege PRO">
@@ -9,8 +13,8 @@
     <meta name="robots" content="index, follow">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#1A1A1E">
-    <title>譜読みの基礎 — 音名認識から先読みまで | ソルフェージュPRO</title>
-    <meta name="description" content="ト音記号・ヘ音記号の音名認識から、加線、調号、先読み (eye-hand span) まで、譜読みスピードを段階的に上げる練習プランを、レベル別メニューと実例付きで解説します。">
+    <title>譜読みとは？ 音符クイズで学ぶ五線譜の読み方と練習法 | ソルフェージュPRO</title>
+    <meta name="description" content="ト音記号の音符を3問の無料クイズで読んでみましょう。五線の数え方、ヘ音記号、加線、調号、先読みまで、譜読みの練習を段階別に解説します。">
 
     <!-- Canonical -->
     <link rel="canonical" href="https://solfegepro.com/guides/sight-reading/">
@@ -24,8 +28,8 @@
     <link rel="alternate" hreflang="pt-BR" href="https://solfegepro.com/pt-br/guides/sight-reading/">
     <link rel="alternate" hreflang="x-default" href="https://solfegepro.com/guides/sight-reading/">
 <!-- OGP -->
-    <meta property="og:title" content="譜読みの基礎 — 音名認識から先読みまで">
-    <meta property="og:description" content="ト音記号・ヘ音記号の音名認識から、加線、調号、先読み (eye-hand span) まで、譜読みスピードを段階的に上げる練習プランを、レベル別メニューと実例付きで解説します。">
+    <meta property="og:title" content="譜読みとは？ 音符クイズで学ぶ五線譜の読み方と練習法">
+    <meta property="og:description" content="ト音記号の音符を3問の無料クイズで読んでみましょう。五線の数え方、ヘ音記号、加線、調号、先読みまで、譜読みの練習を段階別に解説します。">
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://solfegepro.com/guides/sight-reading/">
     <meta property="og:site_name" content="ソルフェージュPRO">
@@ -45,8 +49,8 @@
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="譜読みの基礎 — 音名認識から先読みまで">
-    <meta name="twitter:description" content="ト音記号・ヘ音記号の音名認識から、加線、調号、先読み (eye-hand span) まで、譜読みスピードを段階的に上げる練習プランを、レベル別メニューと実例付きで解説します。">
+    <meta name="twitter:title" content="譜読みとは？ 音符クイズで学ぶ五線譜の読み方と練習法">
+    <meta name="twitter:description" content="ト音記号の音符を3問の無料クイズで読んでみましょう。五線の数え方、ヘ音記号、加線、調号、先読みまで、譜読みの練習を段階別に解説します。">
     <meta name="twitter:image" content="https://solfegepro.com/og-image.png">
 
     <!-- Favicon -->
@@ -67,139 +71,41 @@
 
     <!-- Staff diagram styles -->
     <style>
-        /* Staff Diagram */
-        .staff-diagram {
+        /* Scale the staff and all Leland glyphs together. */
+        .staff-diagram, .landmark-diagram {
             background: var(--surface);
             border: 1px solid var(--surface-light);
             border-radius: 12px;
-            padding: var(--space-xl) var(--space-lg);
+            padding: var(--space-lg) clamp(10px, 3vw, 24px);
             margin: var(--space-xl) 0;
-            overflow-x: auto; /* lint-skip: musical staff notation is fixed-size visual */
-        }
-        .staff-diagram__title {
-            font-size: 13px;
-            color: var(--text-secondary);
             text-align: center;
-            margin-bottom: var(--space-lg);
-            font-weight: 500;
         }
-        .staff-container {
-            position: relative;
+        .staff-diagram__title, .landmark-diagram__title {
+            font-size: 14px;
+            margin-bottom: 14px;
+            font-weight: 600;
+        }
+        .staff-container, .landmark-container {
             width: 100%;
-            max-width: 500px;
-            margin: 0 auto;
-            height: 160px;
-        }
-        .staff-line {
-            position: absolute;
-            left: 0;
-            right: 0;
-            height: 1px;
-            background: var(--text-secondary);
-            opacity: 0.4;
-        }
-        .staff-line:nth-child(1) { top: 20px; }
-        .staff-line:nth-child(2) { top: 40px; }
-        .staff-line:nth-child(3) { top: 60px; }
-        .staff-line:nth-child(4) { top: 80px; }
-        .staff-line:nth-child(5) { top: 100px; }
-        .staff-label {
-            position: absolute;
-            font-size: 10px;
-            color: var(--primary);
-            font-weight: 500;
-            white-space: nowrap;
-        }
-        .staff-note {
-            position: absolute;
-            width: 14px;
-            height: 10px;
-            background: var(--primary);
-            border-radius: 50%;
-            transform: translate(-50%, -50%);
-        }
-        .staff-note-label {
-            position: absolute;
-            font-size: 11px;
-            color: var(--text-primary);
-            font-weight: 500;
-            transform: translateX(-50%);
-            white-space: nowrap;
-        }
-        .staff-clef {
-            position: absolute;
-            left: 8px;
-            font-size: 48px;
-            color: var(--text-secondary);
-            opacity: 0.7;
-            line-height: 1;
-        }
-        .staff-clef--treble { top: 18px; }
-        .staff-clef--bass { top: 10px; }
-        .staff-brace {
-            position: absolute;
-            left: 0;
-            top: 20px;
-            height: 80px;
-            width: 3px;
-            background: var(--text-secondary);
-            opacity: 0.4;
-            border-radius: 2px;
-        }
-        .ledger-line {
-            position: absolute;
-            width: 24px;
-            height: 1px;
-            background: var(--text-secondary);
-            opacity: 0.5;
-            transform: translateX(-50%);
-        }
-
-        /* Landmark Notes Diagram */
-        .landmark-diagram {
-            background: var(--surface);
-            border: 1px solid var(--surface-light);
-            border-radius: 12px;
-            padding: var(--space-xl) var(--space-lg);
-            margin: var(--space-xl) 0;
-        }
-        .landmark-diagram__title {
-            font-size: 13px;
-            color: var(--text-secondary);
-            text-align: center;
-            margin-bottom: var(--space-lg);
-            font-weight: 500;
-        }
-        .landmark-container {
-            position: relative;
-            width: 100%;
-            max-width: 500px;
-            margin: 0 auto;
-            height: 240px;
-        }
-        .landmark-note {
-            position: absolute;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 4px;
-        }
-        .landmark-note__dot {
-            width: 16px;
-            height: 12px;
-            background: var(--primary);
-            border-radius: 50%;
-        }
-        .landmark-note__name {
+            max-width: 480px;
+            margin: auto;
             font-size: 12px;
-            font-weight: 700;
-            color: var(--primary);
         }
-        .landmark-note__desc {
-            font-size: 10px;
-            color: var(--text-secondary);
-            white-space: nowrap;
+        .notation-staff { display: block; width: 100%; height: auto; color: var(--text-primary); }
+        .notation-staff use[href="#leland-noteheadWhole"] { fill: var(--primary); }
+        .staff-limits { position: relative; padding-right: 4.4em; }
+        .staff-label { position: absolute; right: 0; font-size: 11px; transform: translateY(-50%); }
+        .staff-names, .landmark-names {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            margin-bottom: 12px;
         }
+        .staff-names { margin-left: 20%; }
+        .landmark-names { grid-template-columns: repeat(3, minmax(0, 1fr)); padding-left: 16%; }
+        .landmark-names strong { display: block; color: var(--primary); font-size: 14px; }
+        .landmark-names div { padding-inline: 4px; overflow-wrap: anywhere; line-height: 1.55; text-wrap: balance; }
+        :lang(ja) .landmark-names div { word-break: keep-all; }
+        .landmark-container + .landmark-container { margin-top: 24px; }
 
         /* Skill Component List */
         .skill-list {
@@ -289,8 +195,10 @@
             line-height: 1.6;
         }
     </style>
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"譜読みとは何か — 五線譜を素早く読むための基礎と練習法","description":"五線譜を素早く正確に読むための基礎と段階的な練習法を紹介します。","author":{"@type":"Organization","name":"ソルフェージュPRO"},"publisher":{"@type":"Organization","name":"ソルフェージュPRO","logo":{"@type":"ImageObject","url":"https://solfegepro.com/AppIcon.png"}},"datePublished":"2026-03-31","mainEntityOfPage":{"@type":"WebPage","@id":"https://solfegepro.com/guides/sight-reading/"}}</script>
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://solfegepro.com/"},{"@type":"ListItem","position":2,"name":"練習ガイド一覧","item":"https://solfegepro.com/guides/"},{"@type":"ListItem","position":3,"name":"譜読みの基礎 — 音名認識から先読みまで","item":"https://solfegepro.com/guides/sight-reading/"}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"譜読みとは？ 五線の音を読もう。","description":"五線譜を素早く正確に読むための基礎と段階的な練習法を紹介します。","author":{"@type":"Organization","name":"ソルフェージュPRO"},"publisher":{"@type":"Organization","name":"ソルフェージュPRO","logo":{"@type":"ImageObject","url":"https://solfegepro.com/AppIcon.png"}},"datePublished":"2026-03-31","mainEntityOfPage":{"@type":"WebPage","@id":"https://solfegepro.com/guides/sight-reading/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://solfegepro.com/"},{"@type":"ListItem","position":2,"name":"練習ガイド一覧","item":"https://solfegepro.com/guides/"},{"@type":"ListItem","position":3,"name":"譜読みとは？ 音符クイズで学ぶ五線譜の読み方と練習法","item":"https://solfegepro.com/guides/sight-reading/"}]}</script>
+    <link rel="stylesheet" href="/assets/sample.css">
+    <script defer src="/assets/sample.js"></script>
 </head>
 <body>
     <!-- Navigation -->
@@ -344,53 +252,157 @@
     </aside>
 
 
+    <!--
+Leland 0.80 / MuseScore. Glyph outlines from the iOS app, in font units.
+Copyright © 2025, MuseScore BVBA (http://www.musescore.org/),
+with Reserved Font Name Leland.
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+-->
+<svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <path id="leland-gClef" transform="scale(.004,-.004) translate(-320,0)" d="M420 -206C400 -210 381 -212 362 -212C219 -212 97 -112 97 39C97 161 183 270 271 346C288 361 304 375 319 390C328 336 335 289 342 248C251 221 189 125 189 31C189 -39 244 -135 324 -135C332 -135 341 -131 341 -122C341 -113 331 -108 319 -100C280 -76 258 -50 258 -1C258 60 303 109 362 123ZM332 822C341 862 387 967 439 967C454 967 478 918 478 849C478 745 401 667 332 599C326 639 321 678 321 720C321 757 324 791 332 822ZM562 -21C562 -92 533 -165 462 -194C441 -74 414 85 407 129C497 129 562 68 562 -21ZM122 -513C122 -579 173 -666 308 -666C355 -666 396 -654 432 -632C486 -594 500 -528 500 -465C500 -426 494 -381 484 -324C481 -304 475 -274 469 -235C567 -203 640 -101 640 2C640 153 533 255 387 255C377 315 367 374 358 430C464 541 537 666 537 825C537 916 509 990 493 1026C469 1077 440 1112 422 1112C415 1112 384 1100 351 1061C287 985 269 857 269 773C269 719 274 670 291 558C290 557 238 504 217 487C126 402 0 281 0 81C0 -106 163 -253 349 -253C378 -253 405 -250 428 -246C447 -342 458 -412 458 -465C458 -569 405 -624 304 -624C280 -624 259 -619 257 -619C256 -618 254 -617 254 -616C254 -614 256 -613 259 -612C306 -605 353 -565 353 -501C353 -447 312 -390 237 -390C167 -390 122 -447 122 -513Z"/>
+    <path id="leland-fClef" transform="scale(.004,-.004) translate(-331.5,0)" d="M568 124C568 96 590 74 616 74C642 74 664 96 664 124C664 152 642 175 616 175C590 175 568 152 568 124ZM254 251C178 251 117 207 116 207C57 164 19 98 19 25C19 -48 61 -102 135 -102C199 -102 249 -59 249 7C249 64 199 111 143 111C131 111 120 109 111 106C101 102 84 92 76 85C83 129 113 173 152 194C177 208 209 214 244 214C346 214 396 132 396 -36C396 -166 313 -353 215 -441C111 -536 13 -581 12 -581C12 -581 0 -588 0 -600C0 -602 1 -603 1 -605C4 -615 13 -617 19 -617C20 -617 23 -616 24 -616C25 -616 139 -569 230 -498C370 -397 528 -219 528 -35C528 139 434 251 254 251ZM568 -123C568 -151 590 -174 616 -174C642 -174 664 -151 664 -123C664 -95 642 -72 616 -72C590 -72 568 -95 568 -123Z"/>
+    <path id="leland-noteheadWhole" transform="scale(.004,-.004) translate(-186.5,0)" d="M195 -102C167 -102 148 -94 135 -69C122 -44 104 20 103 47C101 74 111 90 135 98C147 102 163 104 178 104C206 104 224 98 238 71C252 44 270 -20 270 -45C270 -94 236 -102 195 -102ZM187 136C49 136 0 66 0 1C0 -64 49 -134 187 -134C325 -134 373 -64 373 1C373 66 325 136 187 136Z"/>
+    <path id="leland-noteQuarterUp" transform="scale(.004,-.004) translate(-162.5,0)" d="M300 875V103C279 123 248 134 213 134C116 134 0 52 0 -40C0 -83 31 -131 112 -131C216 -131 325 -46 325 42V875Z"/>
+    <path id="leland-noteQuarterDown" transform="scale(.004,-.004) translate(-162.5,0)" d="M25 -875V-102C45 -122 77 -133 112 -133C209 -133 325 -52 325 41C325 84 294 132 213 132C109 132 0 47 0 -41V-875Z"/>
+  </defs>
+</svg>
+
+
     <!-- Article Header -->
-    <header class="page-header">
-        <div class="page-header__meta">
-            <span class="page-header__tag">譜読み</span>
-            <span>読了: 約10分</span>
+
+    <header class="try" data-sample="reading">
+      <svg class="try-lines" viewBox="0 0 1440 520" preserveAspectRatio="none" aria-hidden="true"><path d="M0 180 C410 500 670 30 1440 330"/><path d="M0 195 C410 477 670 63 1440 356"/><path d="M0 210 C410 454 670 96 1440 382"/><path d="M0 225 C410 431 670 129 1440 408"/><path d="M0 240 C410 408 670 162 1440 434"/><path d="M0 255 C410 385 670 195 1440 460"/></svg>
+      <div class="try-layout">
+        <div class="try-copy">
+          <p class="try-tag"><span aria-hidden="true"></span>譜読みガイド<i></i>初心者向け</p>
+          <h1>譜読みとは？<br>五線の音を読もう。</h1>
+          <p class="try-lead">譜読みとは、楽譜から音の高さや長さ、リズムを読み取ることです。まずはト音記号の五線で、音符の位置と音名を結びつけてみましょう。</p>
         </div>
-        <h1 class="page-header__title">
-            譜読みとは何か<br>五線譜を素早く読むための<br>基礎と練習法
-
-
-
-        </h1>
-        <p class="page-header__subtitle">
-            「譜読みが苦手」で止まらない。五線譜のどこでつまずいているかを知ることが、読譜力を伸ばす第一歩です。
-
-
-
-        </p>
+        <section class="try-panel" aria-label="無料の練習問題" hidden>
+          <div class="try-cap"><span>音符を読む</span><span class="try-count" aria-label="問題番号">01 / 03</span></div>
+          <h2>この音符の音名は？</h2>
+          <svg class="try-staff" viewBox="0 0 300 116" role="img" aria-label="ト音記号、下から2番目の線上の音符">
+            <path stroke="currentColor" stroke-width="1.1" d="M15 30H285 M15 44H285 M15 58H285 M15 72H285 M15 86H285"/>
+            <use href="#leland-gClef" transform="translate(39 72) scale(14)" fill="currentColor"/>
+            <use data-note href="#leland-noteQuarterUp" transform="translate(180 72) scale(14)" fill="#ffd676"/>
+          </svg>
+          <div class="try-answers"></div>
+          <div class="try-foot">
+            <p role="status"></p>
+            <button class="try-more" type="button" hidden>次の問題 →</button>
+          </div>
+        </section>
+        <div class="try-store">
+          <div><strong>アプリで譜読みを練習</strong>
+          <p>初回は全9種共通で15クレジット。カード登録不要。<a href="/free-vs-pro/">無料枠の詳細</a></p></div>
+          <a class="try-link app-store-link" href="https://apps.apple.com/jp/app/id6756626617?pt=6749158383&amp;ct=web_guides&amp;mt=8" data-cta-position="reading_sample" aria-label="App Storeからダウンロード"><img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/ja-jp" class="app-store-link__img" alt="App Storeからダウンロード" loading="eager"></a>
+        </div>
+      </div>
     </header>
 
     <!-- Top-of-article CTA -->
-    <aside class="article-top-cta" aria-label="App promotion">
-        <div class="article-top-cta__body">
-            <p class="article-top-cta__title">
-                ソルフェージュPRO でこの練習を試す
 
-
-
-            </p>
-            <p class="article-top-cta__sub">
-                月額 980 円
-
-
-
-            </p>
-        </div>
-        <a href="https://apps.apple.com/jp/app/id6756626617?pt=6749158383&amp;ct=web_guides&amp;mt=8" class="article-top-cta__button app-store-link" data-cta-position="article_top" aria-label="App Storeからダウンロード"><img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/ja-jp" class="app-store-link__img" alt="App Storeからダウンロード" loading="lazy"></a>
-    </aside>
 
     <!-- Article Body -->
     <main class="article-body">
 
         <!-- Section 1 -->
-        <h2 id="what-is-sight-reading">"譜読み"とは何か</h2>
+        <h2 id="what-is-sight-reading">五線の「線」と「間」の読み方</h2>
 
         <p>
-            譜読み（譜読みトレーニング）は本来、楽譜を見ながらリアルタイムで演奏する能力までを含む幅広いスキルですが（Lehmann &amp; Ericsson, 1996）、その<strong>基盤レイヤー</strong>が「五線譜上の位置から音名をすばやく正確に特定する」能力です。本記事と Solfege PRO の 譜読みトレーニング 機能は、この基盤レイヤー（音名特定）に焦点を当てます。実演を伴う本来の sight reading は、これに楽器運動・運指・先読み（look-ahead）などが統合される過程です。
+            ト音記号の五線では、下から順に線の上の音が<strong>ミ・ソ・シ・レ・ファ</strong>、線と線の間が<strong>ファ・ラ・ド・ミ</strong>です。音符の丸い部分が線に重なるか、間にあるかを見てください。ソルフェージュPROでは、この位置から音名を答える練習ができます。初見で演奏するときは、音名を読むほかに、運指や先読みも必要です（Lehmann &amp; Ericsson, 1996）。
 
 
 
@@ -451,39 +463,23 @@
         <div class="staff-diagram">
             <div class="staff-diagram__title">ト音記号の五線 — 線と間の音名</div>
             <div class="staff-container">
-                <!-- Brace -->
-                <div class="staff-brace"></div>
-                <!-- Clef symbol -->
-                <div class="staff-clef staff-clef--treble">&#119070;</div>
-                <!-- Five staff lines -->
-                <div class="staff-line" style="top:20px"></div>
-                <div class="staff-line" style="top:40px"></div>
-                <div class="staff-line" style="top:60px"></div>
-                <div class="staff-line" style="top:80px"></div>
-                <div class="staff-line" style="top:100px"></div>
-
-                <!-- Line notes (E, G, B, D, F) -->
-                <div class="staff-note" style="left:25%;top:100px"></div>
-                <div class="staff-note-label" style="left:25%;top:118px">E4</div>
-
-                <div class="staff-note" style="left:35%;top:80px"></div>
-                <div class="staff-note-label" style="left:35%;top:118px">G4</div>
-
-                <div class="staff-note" style="left:45%;top:60px"></div>
-                <div class="staff-note-label" style="left:45%;top:118px">B4</div>
-
-                <div class="staff-note" style="left:55%;top:40px"></div>
-                <div class="staff-note-label" style="left:55%;top:118px">D5</div>
-
-                <div class="staff-note" style="left:65%;top:20px"></div>
-                <div class="staff-note-label" style="left:65%;top:118px">F5</div>
-
-                <!-- Labels -->
-                <div class="staff-label" style="right:-40px;top:14px">第5線</div>
-                <div class="staff-label" style="right:-40px;top:94px">第1線</div>
-
-                <!-- Space note labels below -->
-                <div style="position:absolute;bottom:10px;left:0;right:0;text-align:center;font-size:11px;color:var(--text-secondary);">
+                <div class="staff-limits">
+                    <svg class="notation-staff" viewBox="0 0 300 116" aria-hidden="true">
+                        <path stroke="currentColor" opacity=".62" stroke-width="1" d="M3 30H297 M3 44H297 M3 58H297 M3 72H297 M3 86H297"/>
+                        <use href="#leland-gClef" transform="translate(35 72) scale(14)" fill="currentColor"/>
+                        <use href="#leland-noteheadWhole" transform="translate(84 86) scale(14)"/>
+                        <use href="#leland-noteheadWhole" transform="translate(132 72) scale(14)"/>
+                        <use href="#leland-noteheadWhole" transform="translate(180 58) scale(14)"/>
+                        <use href="#leland-noteheadWhole" transform="translate(228 44) scale(14)"/>
+                        <use href="#leland-noteheadWhole" transform="translate(276 30) scale(14)"/>
+                    </svg>
+                    <div class="staff-label" style="top:25.862%">第5線</div>
+                    <div class="staff-label" style="top:74.138%">第1線</div>
+                </div>
+                <div style="padding-right:4.4em">
+                    <div class="staff-names"><b>E4</b><b>G4</b><b>B4</b><b>D5</b><b>F5</b></div>
+                </div>
+                <div>
                     線上の音: E - G - B - D - F（下から順）
 
 
@@ -556,61 +552,35 @@
         <div class="landmark-diagram">
             <div class="landmark-diagram__title">ランドマークノート — まずこの5つを覚える</div>
             <div class="landmark-container">
-                <!-- Treble Staff -->
-                <div style="position:absolute;top:0;left:0;right:0;height:110px;">
-                    <div style="position:absolute;left:5%;top:8px;font-size:11px;color:var(--text-secondary);font-weight:500;">ト音記号</div>
-                    <div class="staff-line" style="top:20px"></div>
-                    <div class="staff-line" style="top:32px"></div>
-                    <div class="staff-line" style="top:44px"></div>
-                    <div class="staff-line" style="top:56px"></div>
-                    <div class="staff-line" style="top:68px"></div>
-                    <!-- Middle C (ledger line below) -->
-                    <div class="ledger-line" style="left:25%;top:80px"></div>
-                    <div class="staff-note" style="left:25%;top:80px"></div>
-                    <div style="position:absolute;left:25%;top:92px;transform:translateX(-50%);text-align:center;">
-                        <div style="font-size:13px;font-weight:700;color:var(--primary);">C4</div>
-                        <div style="font-size:10px;color:var(--text-secondary);">中央ド（加線）</div>
-                    </div>
-                    <!-- G on 2nd line -->
-                    <div class="staff-note" style="left:55%;top:56px"></div>
-                    <div style="position:absolute;left:55%;top:78px;transform:translateX(-50%);text-align:center;">
-                        <div style="font-size:13px;font-weight:700;color:var(--primary);">G4</div>
-                        <div style="font-size:10px;color:var(--text-secondary);">第2線</div>
-                    </div>
-                    <!-- F on top (5th) line -->
-                    <div class="staff-note" style="left:85%;top:20px"></div>
-                    <div style="position:absolute;left:85%;top:78px;transform:translateX(-50%);text-align:center;">
-                        <div style="font-size:13px;font-weight:700;color:var(--primary);">F5</div>
-                        <div style="font-size:10px;color:var(--text-secondary);">第5線（最上線）</div>
-                    </div>
+                <div>ト音記号</div>
+                <svg class="notation-staff" viewBox="0 0 300 116" aria-hidden="true">
+                        <path stroke="currentColor" opacity=".62" stroke-width="1" d="M3 30H297 M3 44H297 M3 58H297 M3 72H297 M3 86H297"/>
+                        <use href="#leland-gClef" transform="translate(35 72) scale(14)" fill="currentColor"/>
+                        <path stroke="currentColor" d="M75 100h30"/>
+                        <use href="#leland-noteheadWhole" transform="translate(90 100) scale(14)"/>
+                        <use href="#leland-noteheadWhole" transform="translate(174 72) scale(14)"/>
+                        <use href="#leland-noteheadWhole" transform="translate(258 30) scale(14)"/>
+                    </svg>
+                <div class="landmark-names">
+                    <div><strong>C4</strong>中央ド（加線）</div>
+                    <div><strong>G4</strong>第2線</div>
+                    <div><strong>F5</strong>第5線（最上線）</div>
                 </div>
-                <!-- Bass Staff -->
-                <div style="position:absolute;top:130px;left:0;right:0;height:110px;">
-                    <div style="position:absolute;left:5%;top:8px;font-size:11px;color:var(--text-secondary);font-weight:500;">ヘ音記号</div>
-                    <div class="staff-line" style="top:20px"></div>
-                    <div class="staff-line" style="top:32px"></div>
-                    <div class="staff-line" style="top:44px"></div>
-                    <div class="staff-line" style="top:56px"></div>
-                    <div class="staff-line" style="top:68px"></div>
-                    <!-- G on bottom (1st) line -->
-                    <div class="staff-note" style="left:25%;top:68px"></div>
-                    <div style="position:absolute;left:25%;top:78px;transform:translateX(-50%);text-align:center;">
-                        <div style="font-size:13px;font-weight:700;color:var(--primary);">G2</div>
-                        <div style="font-size:10px;color:var(--text-secondary);">第1線（最下線）</div>
-                    </div>
-                    <!-- F on 4th line -->
-                    <div class="staff-note" style="left:55%;top:32px"></div>
-                    <div style="position:absolute;left:55%;top:78px;transform:translateX(-50%);text-align:center;">
-                        <div style="font-size:13px;font-weight:700;color:var(--primary);">F3</div>
-                        <div style="font-size:10px;color:var(--text-secondary);">第4線</div>
-                    </div>
-                    <!-- Middle C (ledger line above) -->
-                    <div class="ledger-line" style="left:85%;top:8px"></div>
-                    <div class="staff-note" style="left:85%;top:8px"></div>
-                    <div style="position:absolute;left:85%;top:78px;transform:translateX(-50%);text-align:center;">
-                        <div style="font-size:13px;font-weight:700;color:var(--primary);">C4</div>
-                        <div style="font-size:10px;color:var(--text-secondary);">中央ド（加線）</div>
-                    </div>
+            </div>
+            <div class="landmark-container">
+                <div>ヘ音記号</div>
+                <svg class="notation-staff" viewBox="0 0 300 116" aria-hidden="true">
+                        <path stroke="currentColor" opacity=".62" stroke-width="1" d="M3 30H297 M3 44H297 M3 58H297 M3 72H297 M3 86H297"/>
+                        <use href="#leland-fClef" transform="translate(35 44) scale(14)" fill="currentColor"/>
+                        <use href="#leland-noteheadWhole" transform="translate(90 86) scale(14)"/>
+                        <use href="#leland-noteheadWhole" transform="translate(174 44) scale(14)"/>
+                        <path stroke="currentColor" d="M243 16h30"/>
+                        <use href="#leland-noteheadWhole" transform="translate(258 16) scale(14)"/>
+                    </svg>
+                <div class="landmark-names">
+                    <div><strong>G2</strong>第1線（最下線）</div>
+                    <div><strong>F3</strong>第4線</div>
+                    <div><strong>C4</strong>中央ド（加線）</div>
                 </div>
             </div>
         </div>

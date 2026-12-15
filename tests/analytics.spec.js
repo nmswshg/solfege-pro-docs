@@ -286,10 +286,10 @@ test('landing App Store views use the same CTA positions', async ({ page, viewpo
             unobserve(target) { this.targets = this.targets.filter(item => item !== target); }
             disconnect() { this.targets = []; }
         };
-        window.__intersectTarget = target => {
+        window.__intersectTarget = (target, intersectionRatio) => {
             window.__testObservers.forEach(observer => {
                 if (observer.targets.includes(target)) {
-                    observer.callback([{ target, isIntersecting: true }], observer);
+                    observer.callback([{ target, isIntersecting: true, intersectionRatio }], observer);
                 }
             });
         };
@@ -304,7 +304,10 @@ test('landing App Store views use the same CTA positions', async ({ page, viewpo
     ];
 
     for (const [expected, selector] of cases) {
-        await page.locator(selector).evaluate(target => window.__intersectTarget(target));
+        const before = (await getDataLayer(page)).filter(a => a[1] === 'app_store_view').length;
+        await page.locator(selector).evaluate(target => window.__intersectTarget(target, 0.49));
+        expect((await getDataLayer(page)).filter(a => a[1] === 'app_store_view')).toHaveLength(before);
+        await page.locator(selector).evaluate(target => window.__intersectTarget(target, 0.5));
         const dl = await getDataLayer(page);
         const ev = dl.filter(a => a[0] === 'event' && a[1] === 'app_store_view').pop();
         expect(ev[2].cta_position).toBe(expected);

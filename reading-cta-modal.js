@@ -95,7 +95,12 @@
         modal.querySelector('.rc-modal__text').textContent = c.text;
         modal.querySelector('.rc-modal__price').textContent = c.price;
         modal.querySelector('.rc-modal__badge img').setAttribute('alt', c.alt);
+        var badge = modal.querySelector('.rc-modal__badge');
+        var product = document.querySelector('a[href^="https://apps.apple.com/"][href*="/' + APP_ID + '?"][href*="ct="]');
+        if (product) badge.href = product.href;
+        badge.dataset.ctaPosition = 'reading_modal';
         document.body.appendChild(modal);
+        if (window.SolfegeAnalytics) window.SolfegeAnalytics.bindStoreLinks(modal);
 
         modal.querySelector('.rc-modal__close').addEventListener('click', close);
         modal.addEventListener('mousedown', function (e) { if (e.target === modal) close(); });
@@ -103,7 +108,7 @@
         // (but never persist state in TEST_MODE).
         modal.querySelector('.rc-modal__badge').addEventListener('click', function () {
             if (!TEST_MODE) lsSet(SUPPRESS_KEY, '1');
-            if (window.spTrack) { try { window.spTrack('reading_modal_click', { lang: lang }); } catch (e) {} }
+
         });
         document.addEventListener('keydown', onKey);
     }
@@ -118,7 +123,7 @@
         modal.classList.add('is-open');
         var first = modal.querySelector('.rc-modal__badge');
         if (first) first.focus();
-        if (window.spTrack) { try { window.spTrack('reading_modal_shown', { lang: lang }); } catch (e) {} }
+
     }
 
     function close() {

@@ -763,6 +763,7 @@ function applyOfficialAppStoreBadges(html, lang) {
     return html.replace(
         /<a\b([^>]*\bhref="https:\/\/apps\.apple\.com\/[^"]+"[^>]*)>([\s\S]*?)<\/a>/g,
         (match, attrs, body) => {
+            if (!/\/id6756626617(?:[?"#]|$)/.test(attrs)) return match;
             let nextAttrs = attrs;
             if (/\baria-label="[^"]*"/.test(nextAttrs)) {
                 nextAttrs = nextAttrs.replace(/\baria-label="[^"]*"/, `aria-label="${alt}"`);
@@ -780,7 +781,8 @@ function applyOfficialAppStoreBadges(html, lang) {
             } else {
                 nextAttrs += ' class="app-store-link"';
             }
-            return `<a${nextAttrs}><img src="${src}" class="app-store-link__img" alt="${alt}" loading="lazy"></a>`;
+            const loading = nextAttrs.includes('class="try-link ') ? 'eager' : 'lazy';
+            return `<a${nextAttrs}><img src="${src}" class="app-store-link__img" alt="${alt}" loading="${loading}"></a>`;
         },
     );
 }
@@ -876,6 +878,7 @@ function transformToLang(html, srcPath, lang) {
     out = localizeAccessibilityAttributes(out, lang);
 
     // 12d. Every App Store destination uses Apple's official, localized badge.
+    out = require('./practice-sample')(out, srcPath, lang);
     out = applyOfficialAppStoreBadges(out, lang);
 
     // Removing a non-target language can leave indentation-only lines behind.
@@ -1184,6 +1187,7 @@ function tagAppStoreLinks(html, outPath) {
     return html.replace(
         /href="(https:\/\/apps\.apple\.com\/[a-z]{2}\/app\/[^"]*)"/g,
         (m, url) => {
+            if (!/\/id6756626617(?:[?#]|$)/.test(url)) return m;
             if (url.includes('?')) {
                 console.warn(`[appstore] WARN: link already has query params, left unchanged in ${outPath}: ${url}`);
                 appStoreTagStats.skipped++;

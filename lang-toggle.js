@@ -183,8 +183,10 @@
         var storeLocale = APP_STORE_LOCALE[lang];
         var badgeLocale = APP_STORE_BADGE_LOCALE[lang];
         var badgeAlt = APP_STORE_BADGE_ALT[lang];
-        document.querySelectorAll('a[href*="apps.apple.com"]').forEach(function(a) {
+        document.querySelectorAll('a[href^="https://apps.apple.com/"][href*="/id6756626617"]').forEach(function(a) {
             a.href = a.href.replace(/apps\.apple\.com\/[a-z]{2}\//, 'apps.apple.com/' + storeLocale + '/');
+            // A blocked badge may already have been replaced by its text link.
+            if (a.classList.contains('is-fallback')) return;
             var img = a.querySelector('img.app-store-link__img');
             if (!img) {
                 a.textContent = '';

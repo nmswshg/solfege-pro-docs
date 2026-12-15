@@ -172,8 +172,12 @@
     }
 
     // ---- App Store click tracking ----
-    function bindAppStoreClicks() {
-        var links = document.querySelectorAll('a[href*="apps.apple.com"]');
+    function productLinks(scope) {
+        return Array.from((scope || document).querySelectorAll('a[href^="https://apps.apple.com/"]'))
+            .filter(function(link) { return /\/id6756626617\/?$/.test(new URL(link.href).pathname); });
+    }
+    function bindAppStoreClicks(scope) {
+        var links = productLinks(scope);
         links.forEach(function(link) {
             if (link.dataset.gaBound === '1') return;
             link.dataset.gaBound = '1';
@@ -408,13 +412,13 @@
     // Pairs with app_store_click so we can compute CTR (% of visitors who
     // saw the badge and clicked through). Fires once per badge per session
     // when at least 50% of the badge is visible.
-    function setupAppStoreViewTracking() {
+    function setupAppStoreViewTracking(scope) {
         if (!('IntersectionObserver' in window)) return;
-        var links = document.querySelectorAll('a[href*="apps.apple.com"]');
+        var links = productLinks(scope);
         if (links.length === 0) return;
         var observer = new IntersectionObserver(function(entries) {
             entries.forEach(function(entry) {
-                if (entry.isIntersecting) {
+                if (entry.isIntersecting && entry.intersectionRatio >= 0.5) {
                     track('app_store_view', {
                         cta_position: detectCtaPosition(entry.target),
                         source_page: location.pathname,
@@ -424,7 +428,11 @@
                 }
             });
         }, { threshold: 0.5 });
-        links.forEach(function(link) { observer.observe(link); });
+        links.forEach(function(link) {
+            if (link.dataset.viewBound === '1') return;
+            link.dataset.viewBound = '1';
+            observer.observe(link);
+        });
     }
 
     // ---- Canonical pricing-line impression tracking ----
@@ -479,6 +487,10 @@
 
     // Expose for other scripts and tests
     window.SolfegeAnalytics = {
+        bindStoreLinks: function(scope) {
+            bindAppStoreClicks(scope);
+            setupAppStoreViewTracking(scope);
+        },
         track: track,
         gaId: GA_ID,
         isLocal: IS_LOCAL,
