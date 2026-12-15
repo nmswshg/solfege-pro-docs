@@ -73,3 +73,24 @@ test('badge network failure keeps the destination accessible',async({page})=>{
     await expect(page.locator('.try-link')).toHaveText(/App Store/);
     await expect(page.locator('.try-link')).toHaveAttribute('href',/id6756626617/);
 });
+for (const path of paths) {
+    test('the Android invitation does not cover the iOS link on ' + path,async({page})=>{
+        await page.goto(path+'?android-beta-preview=1');
+        const app=page.locator('.try-link');
+        const android=page.locator('.try-store .android-beta-fab');
+        await expect(android).toBeVisible();
+        await app.evaluate(a=>a.addEventListener('click',e=>e.preventDefault()));
+        for(const [width,height] of [[320,568],[375,667],[390,844],[393,760],[414,736],[768,1024],[1280,800]]) {
+            await page.setViewportSize({width,height});
+            await app.scrollIntoViewIfNeeded();
+            const rect=await app.boundingBox();
+            expect((await android.boundingBox()).y).toBeGreaterThanOrEqual(rect.y+rect.height);
+            await app.click({timeout:2500});
+            await expect(page.locator('.android-beta-modal')).not.toHaveClass(/is-open/);
+        }
+        await android.click();
+        await expect(page.locator('.android-beta-modal')).toHaveClass(/is-open/);
+        await page.keyboard.press('Escape');
+        await expect(android).toBeFocused();
+    });
+}

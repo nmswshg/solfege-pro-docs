@@ -172,7 +172,9 @@
             '<span class="android-beta-fab__text"></span>';
         floating.querySelector('.android-beta-fab__text').textContent = copy.floating;
         if (document.querySelector('.sticky-cta')) floating.classList.add('android-beta-fab--above-sticky');
-        document.body.appendChild(floating);
+        // Keep the Android invitation below the exercise and the iOS download link.
+        var practiceOffer = document.querySelector('[data-sample] .try-store');
+        (practiceOffer || document.body).appendChild(floating);
 
         var modal = document.createElement('div');
         modal.className = 'android-beta-modal';
