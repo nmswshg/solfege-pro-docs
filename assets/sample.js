@@ -2,6 +2,8 @@
     const root = document.querySelector('[data-sample]');
     if (!root) return;
     const get = s => root.querySelector(s);
+    const copy = JSON.parse(get('[data-sample-text]').textContent);
+    const fill = (message, values) => message.replace(/\{(\w+)\}/g, (_, key) => values[key]);
     const announce = get('[role=status]');
     const next = get('.try-more');
     const play = get('.try-play');
@@ -12,7 +14,7 @@
     const badge = get('.try-link img');
     function restoreText() {
         get('.try-link').classList.add('is-fallback');
-        get('.try-link').textContent = 'App Store で見る ↗';
+        get('.try-link').textContent = copy.store + ' ↗';
     }
     badge.addEventListener('error', restoreText, {once:true});
     if (badge.complete && !badge.naturalWidth) restoreText();
@@ -26,34 +28,10 @@
     const panel = get('.try-panel');
     const pluck = get('.try-pluck');
     const exercises = {
-        interval: {
-            label: '音程を聴き取る', question: 'ドの次に鳴る音は？',
-            prompt: '再生ボタンを押して、2音を聴きましょう。',
-            choices: [['ミ','長3度'],['ファ','完全4度']],
-            notes: [64,65],
-            review: 'ド→ミは半音4つ、ド→ファは5つ。2つを交互に聴いて、広いほうを探してみましょう。',
-            advance: '次はアプリの初級で、上がる音程を6種類から聴き分けてみましょう。',
-            guide: ['/manual/interval/','音程の練習設定を見る']
-        },
-        reading: {
-            label: '音符を読む', question: 'この音符の音名は？',
-            prompt: '五線の下から何本目か数えてみましょう。',
-            choices: [['ミ','E'],['ソ','G'],['シ','B']],
-            positions: [0,2,4],
-            review: '下から1・2・3本目はミ・ソ・シ。線を指で数えながら、もう一度読んでみましょう。',
-            advance: '次は線の間の音を下からファ・ラ・ド・ミと読んでみましょう。アプリの譜読みでも練習できます。',
-            guide: ['/manual/sight-reading/','譜読みの練習設定を見る']
-        },
-        fretboard: {
-            label: 'ギターの2弦・標準調弦', question: 'どのフレットで弾ける？',
-            prompt: '2弦の開放はシ。音を聴いて確かめられます。',
-            choices: [['1','フレット'],['3','フレット'],['5','フレット']],
-            // Guitar notation sits one octave above sounding C4, D4 and E4.
-            notes: [60,62,64], positions: [5,6,7],
-            review: '2弦の1フレットがド。そこから2フレットずつ進むとレ、ミになります。',
-            advance: '次は別の弦でも同じ音を探してみましょう。アプリの指板練習で「音→指板」を選べます。',
-            guide: ['/manual/fretboard/#mode','指板の練習設定を見る']
-        }
+        interval: { ...copy.interval, notes: [64,65], path: '/manual/interval/' },
+        reading: { ...copy.reading, positions: [0,2,4], path: '/manual/sight-reading/' },
+        // Written guitar notes sit one octave above sounding C4, D4 and E4.
+        fretboard: { ...copy.fretboard, notes: [60,62,64], positions: [5,6,7], path: '/manual/fretboard/#mode' }
     };
     let task, keys, index, correct, audio, playing = false, answered, heard;
     const current = () => keys[index];
@@ -73,8 +51,8 @@
             const note = get('[data-note]');
             note.setAttribute('transform', 'translate(180 ' + (86 - pos * 7) + ') scale(14)');
             note.setAttribute('href', pos < 4 ? '#leland-noteQuarterUp' : '#leland-noteQuarterDown');
-            const place = pos % 2 ? '第' + ((pos+1)/2) + '間' : '下から' + (pos/2+1) + '番目の線上';
-            get('.try-staff').setAttribute('aria-label', 'ト音記号、' + place + 'の音符');
+            const place = fill(pos % 2 ? copy.space : copy.line, {n: Math.floor(pos / 2) + 1});
+            get('.try-staff').setAttribute('aria-label', place);
         }
         announce.textContent = task.prompt;
         buttons().forEach(b => {
@@ -114,12 +92,6 @@
         }));
         render();
     }
-    function explain(key) {
-        const [name, label] = task.choices[key];
-        if (task === exercises.interval) return 'ドから' + name + 'は' + label + '、半音' + (4+key) + 'つ分。';
-        if (task === exercises.reading) return '下から' + (key+1) + '本目の線は' + name + '（' + label + '）。';
-        return '2弦の' + name + 'フレットは' + ['ド（C4）','レ（D4）','ミ（E4）'][key] + '。ギター譜は実音より1オクターブ上です。';
-    }
     function answer(selected) {
         if (answered || playing || (task === exercises.interval && !heard)) return;
         start();
@@ -129,8 +101,13 @@
         options[key].classList.add('is-right');
         if (selected === key) correct++;
         else options[selected].classList.add('is-wrong');
-        const result = selected === key ? '正解！ ' : '正解は' + task.choices[key][0] + (task === exercises.fretboard ? 'フレット。' : '。');
-        announce.textContent = result + explain(key);
+        const [note, label] = task.choices[key];
+        const result = selected === key ? copy.correct
+            : fill(task === exercises.fretboard ? copy.fretAnswer : copy.answer, {note});
+        const explanation = fill(task.explain, {
+            note, label, pitch: task.pitches?.[key], n: (task === exercises.interval ? 4 : 1) + key
+        });
+        announce.textContent = result + ' ' + explanation;
         if (index === 0) {
             root.dataset.stage = 'answered';
             track('practice_sample_answer');
@@ -138,15 +115,15 @@
         if (index === 2) {
             root.dataset.stage = 'completed';
             summary.hidden = false;
-            summary.querySelector('strong').textContent = '3問中' + correct + '問正解　／　次の練習';
+            summary.querySelector('strong').textContent = fill(copy.score, {n: correct});
             summary.querySelector('p').textContent = correct === 3 ? task.advance : task.review;
             const link = summary.querySelector('a');
-            link.href = task.guide[0];
-            link.textContent = task.guide[1] + ' →';
+            link.href = root.dataset.samplePrefix + task.path;
+            link.textContent = task.guide + ' →';
             track('practice_sample_complete');
         }
         next.hidden = false;
-        next.textContent = index === 2 ? 'もう一度 ↻' : '次の問題 →';
+        next.textContent = index === 2 ? copy.again + ' ↻' : copy.next + ' →';
         next.focus({preventScroll:true});
         if (!summary.hidden) summary.scrollIntoView({block:"nearest"});
     }
@@ -185,16 +162,16 @@
             if (interval) tone(60,t);
             const last = tone(task.notes[current()],t+(interval ? .68 : 0));
             start();
-            if (!answered) announce.textContent = '再生中…';
+            if (!answered) announce.textContent = copy.playing;
             await Promise.race([new Promise(resolve => { last.onended = resolve; }),limit]);
             heard = true;
             if (!answered) {
                 buttons().forEach(b => b.disabled = false);
-                announce.textContent = interval ? 'ミかファを選びましょう。何度でも聴けます。' : 'この音が鳴るフレットを選んでください。';
+                announce.textContent = task.heard;
             } else announce.textContent = oldStatus;
         } catch {
             if (audio) { audio.close().catch(() => {}); audio = null; }
-            announce.textContent = '再生できませんでした。端末の音声設定をご確認ください。';
+            announce.textContent = copy.error;
         } finally {
             clearTimeout(timeout);
             playing = false;

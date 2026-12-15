@@ -81,7 +81,7 @@ test('LP Android links record one click each with position and Web destination',
         expect(event.destination).toBe('details');
         expect(event.destination_path).toBe('/en/android-beta/');
         expect(event.site_language).toBe('en');
-        expect(event.landing_version).toBe('dark-2026-10');
+        expect(event.landing_version).toBe('en-listen-2026-12');
     }
 });
 

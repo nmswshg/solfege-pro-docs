@@ -24,7 +24,7 @@
 (function() {
     var SCRIPTS = [
         'analytics.js?v=8',
-        'lang-toggle.js?v=7',
+        'lang-toggle.js?v=8',
         'drawer.js?v=1',
         'animations.js?v=5',
         'reading-cta-modal.js?v=5',

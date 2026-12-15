@@ -26,7 +26,7 @@
     function stop() {
         if (!active) return;
         active.button.removeAttribute('aria-busy');
-        active.button.setAttribute('aria-label', active.button.textContent + 'を再生');
+        active.button.setAttribute('aria-label', active.playLabel);
         clearTimeout(active.timer);
         active.tones.forEach(tone => tone.stop());
         active = null;
@@ -49,7 +49,7 @@
         stop();
         if (context) context.close().catch(() => {});
         context = null;
-        feedback.textContent = '音声設定をご確認ください。';
+        feedback.textContent = box.dataset.error;
     }
     async function listen(button) {
         const same = active?.button === button;
@@ -58,10 +58,10 @@
             feedback.textContent = fallback;
             return;
         }
-        const session = active = {button, tones: []};
+        const session = active = {button, tones: [], playLabel: button.getAttribute('aria-label')};
         session.timer = setTimeout(() => fail(session), 5000);
         button.setAttribute('aria-busy','true');
-        button.setAttribute('aria-label', button.textContent + 'の再生を停止');
+        button.setAttribute('aria-label', box.dataset.stop);
         try {
             context ||= new Audio();
             await context.resume();
@@ -69,7 +69,7 @@
             const steps = Number(button.dataset.steps);
             const start = context.currentTime + .04;
             session.tones.push(playNote(60, start), playNote(60 + steps, start + .59));
-            feedback.textContent = steps === 3 ? '短3度　ド → ミ♭（半音3つ分）' : '長3度　ド → ミ（半音4つ分）';
+            feedback.textContent = button.dataset.info;
             session.tones[1].onended = () => {
                 if (active !== session) return;
                 session.tones = [];

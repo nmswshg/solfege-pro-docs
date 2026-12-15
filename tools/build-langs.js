@@ -756,12 +756,39 @@ function localizeAccessibilityAttributes(html, lang) {
     return out;
 }
 
+function localizeHome(html, lang) {
+    const prefix = URL_LANG_PREFIX[lang];
+    const locale = prefix || 'ja';
+    const tall = ADDITIONAL_LANGS.includes(lang);
+    const copy = require('../data/home.json')[lang];
+    const values = {
+        ...copy, locale, shotWidth: tall ? '720' : '640', shotHeight: tall ? '1565' : '1299',
+    };
+    const classes = 'lp-page home-refresh' + (prefix ? ' world' : '') + (tall ? ' home-expanded' : '');
+    let out = html
+        .replace('<body class="lp-page">', `<body class="${classes}" data-landing-version="${locale}-listen-2026-12">`)
+        .replace('</head>', '    <link rel="stylesheet" href="/assets/home.css?v=2">\n    <script defer src="/assets/home.js?v=2"></script>\n</head>');
+    if (!copy.leadEnd) out = out.replace('<br>{{leadEnd}}', '');
+    if (!copy.examplesEnd) out = out.replace('<br>{{examplesEnd}}', '');
+    if (prefix) {
+        // Show just the notation and strings of the shared guitar capture.
+        const fret = '<img src="/assets/tour/en/fretboard.webp" width="760" height="1650" loading="lazy"';
+        out = out.replace(/<img src="\/assets\/tour\/ja\/fretboard.webp" [^>]+>/,
+            `${fret} alt="{{fretAlt}}">\n                            ${fret} alt="" aria-hidden="true">`);
+        out = out.replace(/href="\/(guides|manual|features|support|terms|privacy|android-beta|free-vs-pro)\//g, `href="/${prefix}/$1/`);
+    }
+    return out.replace(/\{\{(\w+)\}\}/g, (_, key) => {
+        if (!Object.hasOwn(values, key)) throw new Error(`Missing home copy: ${lang}.${key}`);
+        return escapeHtml(values[key]);
+    });
+}
+
 function applyOfficialAppStoreBadges(html, lang, srcPath) {
     const locale = APP_STORE_BADGE_LOCALE[lang];
     const alt = escapeHtml(APP_STORE_BADGE_ALT[lang]);
-    // Unmodified ja-jp SVG from the same Apple endpoint. No CDN request on the Japanese home.
-    const src = lang === 'ja' && srcPath === 'index.html'
-        ? '/assets/app-store-ja.svg'
+    // Serve the unmodified, localized Apple badge locally on landing pages.
+    const src = srcPath === 'index.html'
+        ? `/assets/app-store-${URL_LANG_PREFIX[lang] || 'ja'}.svg`
         : `https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/${locale}`;
     return html.replace(
         /<a\b([^>]*\bhref="https:\/\/apps\.apple\.com\/[^"]+"[^>]*)>([\s\S]*?)<\/a>/g,
@@ -880,16 +907,7 @@ function transformToLang(html, srcPath, lang) {
     //      (primarily product-screenshot alt text).
     out = localizeAccessibilityAttributes(out, lang);
 
-    // Only the Japanese landing page links to the Japanese browser exercises.
-    if (srcPath === 'index.html' && lang === 'ja') {
-        const home = fs.readFileSync(path.join(__dirname, '../src/_partials/home-ja.html'), 'utf8').trimEnd();
-        const start = out.indexOf('    <header class="lp-hero"');
-        const end = out.indexOf('        <section class="lp-section lp-section--access"', start);
-        if (start < 0 || end < 0) throw new Error('Missing home hero');
-        out = (out.slice(0, start) + home + '\n\n' + out.slice(end))
-            .replace('<body class="lp-page">', '<body class="lp-page home-ja" data-landing-version="ja-listen-2026-12">')
-            .replace('</head>', '    <link rel="stylesheet" href="/assets/home.css">\n    <script defer src="/assets/home.js"></script>\n</head>');
-    }
+    if (srcPath === 'index.html') out = localizeHome(out, lang);
 
     // 12d. Every App Store destination uses Apple's official, localized badge.
     out = require('./practice-sample')(out, srcPath, lang);

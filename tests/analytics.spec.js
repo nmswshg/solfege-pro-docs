@@ -128,7 +128,7 @@ test('LP section reach records each heading once, including tall mobile sections
     for (const event of events) {
         expect(event.send_to).toBe(WEB_GA_ID);
         expect(event.site_language).toBe('en');
-        expect(event.landing_version).toBe('dark-2026-10');
+        expect(event.landing_version).toBe('en-listen-2026-12');
         expect(event.section_index).toBe(ids.indexOf(event.section_id));
     }
 
@@ -190,9 +190,12 @@ test.describe('LP section views during smooth navigation', () => {
     test('reload inside a tall section records that section without earlier sections', async ({ page }) => {
         await page.goto('/en/');
         await page.waitForFunction(() => window.SolfegeAnalytics != null);
-        await page.locator('[data-lp-section="training"]').evaluate(section => {
-            window.scrollTo({ top: scrollY + section.getBoundingClientRect().top + 600, behavior: 'instant' });
+        // Keep the next section outside the viewport even when the list of modes is compact.
+        await page.setViewportSize({ width: 375, height: 520 });
+        await page.locator('[data-lp-section="training"] h2').evaluate(heading => {
+            window.scrollTo({ top: scrollY + heading.getBoundingClientRect().bottom + 20, behavior: 'instant' });
         });
+        await expect(page.locator('[data-lp-section="cycle"]')).not.toBeInViewport();
         await expect.poll(() => page.locator('[data-lp-section="training"] h2').evaluate(heading => heading.getBoundingClientRect().bottom)).toBeLessThan(72);
         await page.reload();
         await page.waitForFunction(() => window.SolfegeAnalytics != null);

@@ -197,7 +197,10 @@
                 img.loading = 'lazy';
                 a.appendChild(img);
             }
-            img.src = 'https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/' + badgeLocale;
+            // The landing page already serves the official badge for this locale.
+            if (img.getAttribute('src') !== '/assets/app-store-' + lang.toLowerCase() + '.svg') {
+                img.src = 'https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/' + badgeLocale;
+            }
             img.alt = badgeAlt;
         });
 

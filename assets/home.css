@@ -1,10 +1,10 @@
-/* Japanese landing page. Keep the download and the example in the same view. */
-.home-ja {
+/* Landing pages. Keep the download and the example in the same view. */
+.home-refresh {
     --home-gold: #f8cf72;
     --home-white: #fff9ef;
     --home-muted: #c3c4ce;
 }
-.home-ja .nav { background: rgba(13,14,21,.97); }
+.home-refresh .nav { background: rgba(13,14,21,.97); }
 .home-hero {
     min-height: 0;
     padding: calc(var(--nav-height) + clamp(40px, 4vw, 70px)) 0 clamp(42px, 4.6vw, 82px);
@@ -24,7 +24,7 @@
     letter-spacing: .08em;
     margin-bottom: 22px;
 }
-html[lang=ja] .home-hero h1 {
+body.home-refresh .home-hero h1 {
     line-height: 1.32;
     font-size: clamp(34px, 4.23vw, 59px);
     color: var(--home-white);
@@ -95,7 +95,7 @@ html[lang=ja] .home-hero h1 {
 .home-code p { margin-top: 7px; font-size: 14px; color: var(--home-muted); }
 .home-code img { margin: 22px auto; display: block; border-radius: 8px; }
 .home-code button { border-radius: 10px; border: 0; background: var(--home-gold); color: var(--lp-black); min-height: 44px; padding: 0 26px; font: inherit; cursor: pointer; }
-.home-ja :is(a,button):focus-visible { outline: 3px solid var(--home-gold); outline-offset: 4px; }
+.home-refresh :is(a,button):focus-visible { outline: 3px solid var(--home-gold); outline-offset: 4px; }
 .home-hero .lp-hero__visual {
     --device: clamp(259px,23vw,306px);
     min-height: 0;
@@ -189,7 +189,7 @@ html[lang=ja] .home-hero h1 {
     .home-copy { text-align: center; }
     .home-copy .lp-kicker { margin-bottom: 11px; font-size: 13px; gap: 8px; }
     .home-copy .lp-kicker svg { width: 22px; }
-    html[lang=ja] .home-hero h1 { font-size: clamp(26px,8.5vw,45px); }
+    body.home-refresh .home-hero h1 { font-size: clamp(26px,8.5vw,45px); }
     .home-copy .lp-hero__lead { margin-inline: auto; margin-top: 12px; font-size: clamp(12px,3.95vw,16px); line-height: 1.75; }
     .home-copy .lp-hero__actions { margin-top: 21px; gap: 11px; }
     .home-copy .lp-badge-fallback { padding: 6px 10px; min-height: 44px; font-size: 12px; max-width: 142px; }
@@ -211,7 +211,7 @@ html[lang=ja] .home-hero h1 {
 @media (max-width: 374px) {
     .home-hero .lp-hero__grid { width: calc(100% - 20px); }
     .home-copy .lp-kicker { font-size: 12px; }
-    .home-ja .lp-section > .lp-shell { width: calc(100% - 24px); }
+    .home-refresh .lp-section > .lp-shell { width: calc(100% - 24px); }
     .home-pair .lp-story-step { padding: 16px; }
     .home-copy .lp-badge-fallback { font-size: 11px; max-width: 120px; }
     .home-copy .lp-hero__actions { gap: 8px; }
@@ -231,10 +231,10 @@ html[lang=ja] .home-hero h1 {
     .home-device { height: min(calc(var(--device) * .88), 230px); }
 }
 /* Use the native screenshots at legible sizes, showing the controls in context. */
-.home-ja .lp-shell { max-width: 1152px; }
-.home-ja .lp-section-head h2, .home-ja .lp-access-card h2 { font-size: clamp(24px,3.4vw,46px); line-height: 1.4; }
-.home-ja .lp-section-head { margin-bottom: 36px; }
-.home-ja .lp-overline { font-size: 14px; color: var(--home-gold); margin-bottom: 12px; }
+.home-refresh .lp-shell { max-width: 1152px; }
+.home-refresh .lp-section-head h2, .home-refresh .lp-access-card h2 { font-size: clamp(24px,3.4vw,46px); line-height: 1.4; }
+.home-refresh .lp-section-head { margin-bottom: 36px; }
+.home-refresh .lp-overline { font-size: 14px; color: var(--home-gold); margin-bottom: 12px; }
 .home-examples { background: #12141e; }
 .home-pair, .home-plan .lp-shell {
     display: grid;
@@ -332,26 +332,76 @@ html[lang=ja] .home-hero h1 {
 .home-plan .lp-section-head { margin: 0; }
 .home-plan .lp-section-head p:not(.lp-overline) { margin: 18px 0; max-width: 30em; }
 .home-report { width: min(100%,382px); margin-inline: auto; aspect-ratio: 1 / 1.53; border: 1px solid #f6d28642; }
-.home-ja .lp-access-card h2 { font-size: clamp(25px,2.8vw,38px); }
-.home-ja .lp-section--content { background: #12141e; }
-.home-ja .lp-section--content .lp-section-head__lead { margin-top: 15px; color: var(--home-muted); }
-.home-ja .lp-final h2 { font-size: clamp(30px,3.8vw,50px); }
-.home-ja .lp-access-card h2 { text-wrap: pretty; }
-.home-ja .home-copy a.app-store-link { min-height: 0 !important; }
-.home-ja .lp-section-head h2 { text-wrap: pretty; }
-.home-ja .lp-section--access .lp-access-card__copy p:not(.lp-overline) { line-height: 1.9; }
-.home-ja .lp-download-bar { background: #12141efc; }
-.home-ja .home-sounds button { scroll-margin-block: 96px; }
+.home-refresh .lp-access-card h2 { font-size: clamp(25px,2.8vw,38px); }
+.home-refresh .lp-section--content { background: #12141e; }
+.home-refresh .lp-section--content .lp-section-head__lead { margin-top: 15px; color: var(--home-muted); }
+.home-refresh .lp-final h2 { font-size: clamp(30px,3.8vw,50px); }
+.home-refresh .lp-access-card h2 { text-wrap: pretty; }
+.home-refresh .home-copy a.app-store-link { min-height: 0 !important; }
+.home-refresh .lp-section-head h2 { text-wrap: pretty; }
+.home-refresh .lp-section--access .lp-access-card__copy p:not(.lp-overline) { line-height: 1.9; }
+.home-refresh .lp-download-bar { background: #12141efc; }
+.home-refresh .home-sounds button { scroll-margin-block: 96px; }
 @media (max-width: 768px) {
-    .home-ja .lp-section { padding-block: 56px; }
-    .home-ja .lp-section-head { margin-bottom: 24px; }
+    .home-refresh .lp-section { padding-block: 56px; }
+    .home-refresh .lp-section-head { margin-bottom: 24px; }
     .home-pair, .home-topics, .home-plan .lp-shell { grid-template-columns: minmax(0,1fr); }
-    .home-ja .lp-section > .lp-shell { width: min(100% - 32px,540px); }
+    .home-refresh .lp-section > .lp-shell { width: min(100% - 32px,540px); }
     .home-pair .lp-story-step { min-width: 0; }
     .home-pair .home-crop { max-width: 372px; margin-inline: auto; }
     .home-pair h3 { font-size: clamp(19px,5.85vw,26px); }
     .home-topics a { min-height: 48px; font-size: 15px; }
     .home-topics h3 { padding-bottom: 12px; font-size: 18px; }
     .home-plan .lp-section-head { margin-bottom: 0; }
-    .home-ja .lp-section-head h2 { font-size: clamp(22px,6.65vw,34px); }
+    .home-refresh .lp-section-head h2 { font-size: clamp(22px,6.65vw,34px); }
+}
+
+/* Localized headlines and controls need more room than the Japanese labels. */
+.home-refresh.world .home-hero h1 {
+    font-size: clamp(30px,3.65vw,52px);
+    letter-spacing: -.042em;
+    line-height: 1.13;
+    word-break: normal;
+    text-wrap: balance;
+}
+.world .home-copy .lp-hero__lead { line-height: 1.6; text-wrap: pretty; max-width: 490px; }
+.world .home-copy .lp-kicker { text-transform: none; letter-spacing: .015em; }
+.world .home-listen { padding-inline: 14px; }
+.world .home-sounds { gap: 8px; }
+.world .home-sounds button { font-size: 14px; gap: 6px; padding-inline: 4px; }
+.world .home-sounds button span { flex-shrink: 0; }
+.world .home-topics h3 .icon { flex: none; }
+.world .lp-section-head h2 { line-height: 1.22; }
+.world .home-free { flex-wrap: wrap; row-gap: 4px; }
+html[lang=ko] .world :is(h1,h2,h3,p,a) { word-break: keep-all; overflow-wrap: anywhere; }
+.world:not(.home-expanded) .home-device img { aspect-ratio: 1 / 1.87; object-fit: cover; object-position: bottom; }
+.world:not(.home-expanded) .home-report { aspect-ratio: 1 / 1.49; }
+.world:not(.home-expanded) .home-report img { transform: translateY(-2.4%); }
+/* Two language-independent parts of the same in-app screen. */
+.world .home-fret img:first-child { transform: translateY(-14.5%); clip-path: inset(18.5% 0 69% 0); }
+.world .home-fret img + img { transform: translateY(-19%); clip-path: inset(42.5% 0 23% 0); }
+/* The taller captures include an iOS status bar above the summary. */
+.home-expanded .home-device img { aspect-ratio: 640 / 1299; object-fit: cover; object-position: bottom; }
+.home-expanded .home-rhythm { aspect-ratio: 1 / 1.5; }
+.home-expanded .home-report { aspect-ratio: 1 / 1.94; }
+.home-expanded .home-report img { transform: translateY(-6.2%); }
+@media (max-width: 768px) {
+    .home-refresh.world .home-hero h1 { font-size: clamp(23px,7.45vw,43px); }
+    .world .home-copy .lp-hero__lead { font-size: clamp(14px,3.85vw,16px); line-height: 1.5; }
+    .world .home-copy .lp-hero__actions { gap: 8px; flex-wrap: nowrap; }
+    .world .home-copy a.app-store-link .app-store-link__img { height: clamp(44px,12.6vw,52px); }
+    .world .home-copy .home-demo { min-height: clamp(44px,12.6vw,52px); line-height: 1.2; }
+    .world .home-copy .home-demo { padding-inline: 9px; gap: 6px; }
+}
+@media (max-width: 374px) {
+    .world .home-free { font-size: 12px; gap: 9px; }
+    .world .home-copy .lp-kicker { font-size: 12px; gap: 5px; }
+    .world .home-copy .home-demo { padding-inline: 6px; gap: 4px; }
+}
+@media (max-width: 374px) {
+    .world .home-sounds button { font-size: 13px; gap: 4px; }
+    .world .home-sounds button span { width: 22px; height: 22px; }
+}
+@media (max-width: 768px) and (max-height: 610px) {
+    .world .home-device { height: min(calc(var(--device) * .74), 175px); }
 }

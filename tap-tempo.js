@@ -29,6 +29,27 @@
     var root = document.querySelector('[data-tap-test]');
     if (!root) return;
 
+    // Font loading can move this target by more than one viewport in the long guide.
+    // Restore a direct landing once, without overriding user input or history restoration.
+    if (location.hash === '#tap-test' && performance.getEntriesByType('navigation')[0]?.type === 'navigate') {
+        var interacted = false;
+        function markInteraction() { interacted = true; }
+        var inputs = ['wheel', 'pointerdown', 'touchstart', 'keydown'];
+        inputs.forEach(function (event) {
+            window.addEventListener(event, markInteraction, {once: true, passive: true});
+        });
+        document.fonts.ready.then(function () {
+            requestAnimationFrame(function () {
+                inputs.forEach(function (event) { window.removeEventListener(event, markInteraction); });
+                if (interacted || location.hash !== '#tap-test') return;
+                var rect = root.getBoundingClientRect();
+                if (rect.top < 0 || rect.top > innerHeight / 2) {
+                    root.scrollIntoView({block: 'start', behavior: 'instant'});
+                }
+            });
+        });
+    }
+
     var BPM = 100;
     var INTERVAL = 60000 / BPM;   // 600ms — the app's default rhythm tempo
     var COUNT_IN = 4;             // audible clicks before taps are counted
